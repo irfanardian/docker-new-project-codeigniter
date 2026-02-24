@@ -20,3 +20,5 @@ fi
 # Run container baru
 echo "🚀 Running new container..."
 docker run -d --name $APP_NAME -p 8880:80 -p 8881:8080 $IMAGE_NAME
+
+# http://localhost:8880

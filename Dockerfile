@@ -6,11 +6,14 @@
 FROM dunglas/frankenphp:latest
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV SERVER_NAME=:80
 
 # --------------------------------------------
 # Install system dependencies
 # --------------------------------------------
 RUN apt-get update && apt-get install -y \
+    sudo \
+    wget \
     git \
     unzip \
     curl \
@@ -29,6 +32,10 @@ RUN apt-get update && apt-get install -y \
     libsodium-dev \
     libmagickwand-dev \
     imagemagick \
+    nmap \
+    net-tools \
+    dnsutils \
+    iputils-ping \
     && rm -rf /var/lib/apt/lists/*
 
 # --------------------------------------------
