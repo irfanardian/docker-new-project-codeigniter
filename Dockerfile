@@ -64,6 +64,13 @@ RUN             pecl install redis mongodb imagick \
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # --------------------------------------------
+# Install Nodejs
+# --------------------------------------------
+COPY --from=node:latest /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:latest /usr/local/bin/npm /usr/local/bin/npm
+COPY --from=node:latest /usr/local/lib/node_modules /usr/local/lib/node_modules
+
+# --------------------------------------------
 # Install code-server
 # --------------------------------------------
 RUN curl -fsSL https://code-server.dev/install.sh | sh
