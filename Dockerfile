@@ -40,7 +40,6 @@ RUN apt-get update && apt-get install -y \
 
 # --------------------------------------------
 # Install additional PHP extensions
-# (Do NOT reinstall core extensions like dom/xml)
 # --------------------------------------------
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) \
@@ -56,9 +55,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
 # --------------------------------------------
 # Install PECL extensions
 # --------------------------------------------
-RUN pecl install redis \
-    && pecl install mongodb \
-    && pecl install imagick \
+RUN             pecl install redis mongodb imagick \
     && docker-php-ext-enable redis mongodb imagick
 
 # --------------------------------------------
@@ -75,6 +72,15 @@ RUN curl -fsSL https://code-server.dev/install.sh | sh
 # Working directory
 # --------------------------------------------
 WORKDIR /app
+
+# --------------------------------------------
+# Install Latest CodeIgniter 4 (stable)
+# --------------------------------------------
+RUN composer create-project codeigniter4/appstarter /tmp/ci4 --no-interaction \
+    && cp -R /tmp/ci4/. /app \
+    && rm -rf /tmp/ci4 \
+    && chown -R www-data:www-data /app \
+    && chmod -R 775 /app/writable
 
 # --------------------------------------------
 # Copy Caddyfile & entrypoint
